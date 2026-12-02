@@ -1,0 +1,32 @@
+version: 2
+
+models:
+  - name: curated_coin_market
+    description: Typed market snapshot, one row per coin per hourly run. Negative prices/caps/volumes are filtered out.
+    columns:
+      - name: run_id
+        data_tests: [not_null]
+      - name: coin_id
+        data_tests: [not_null]
+      - name: price_usd
+        data_tests: [not_null]
+
+  - name: curated_category
+    description: Latest attributes of every CoinGecko category.
+    columns:
+      - name: category_id
+        data_tests: [unique, not_null]
+
+  - name: curated_coin_category
+    description: Coin membership in the tracked categories, per run.
+    columns:
+      - name: coin_id
+        data_tests: [not_null]
+      - name: category_id
+        data_tests: [not_null]
+
+  - name: curated_coin_latest
+    description: State of each coin in the latest run; source of the SCD2 snapshot.
+    columns:
+      - name: coin_id
+        data_tests: [unique, not_null]

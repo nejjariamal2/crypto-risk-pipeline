@@ -1,0 +1,38 @@
+# Single source of truth for resource names and collect settings.
+# Read by Terraform (yamldecode in terraform/collect.tf) AND by collect/main.py.
+# project_id / region are NOT here: they come from terraform.tfvars (infra)
+# and are passed to the code as environment variables.
+
+names:
+  bucket_suffix: crypto-landing        # bucket = <project_id>-<bucket_suffix>
+  landing_dataset: crypto_landing
+  landing_table: coingecko_raw
+  function_name: crypto-collect
+  function_sa: crypto-collect-sa
+  secret_id: coingecko-api-key
+  scheduler_job: crypto-collect-hourly
+  composer_env: crypto-composer
+
+dbt:
+  curated_dataset: crypto_curated
+  snapshot_dataset: crypto_snapshots
+  marts_dataset: crypto_marts
+
+collect:
+  base_url: https://api.coingecko.com/api/v3
+  vs_currency: usd
+  top_n: 250                     # coins pulled from /coins/markets (1 call, max 250)
+  category_page_size: 100        # coins pulled per tracked category (1 call each)
+  raw_prefix: raw/coingecko      # gs://<bucket>/<raw_prefix>/dt=YYYY-MM-DD/run_YYYYMMDDTHH00Z.ndjson
+  schedule: "5 * * * *"          # Cloud Scheduler heartbeat (UTC), hourly at :05
+  sleep_between_calls_s: 2.5     # be polite with the free Demo plan
+  # Order = priority when a coin belongs to several tracked categories
+  # (a USD stablecoin that is also "DeFi" is classified as stablecoin).
+  tracked_categories:
+    - stablecoins
+    - meme-token
+    - artificial-intelligence
+    - decentralized-finance-defi
+    - layer-1
+# API budget: 1 (markets) + 1 (categories) + 5 (tracked categories) = 7 calls/run
+# hourly -> ~5,000 calls/month, under the Demo plan's 10,000/month cap.

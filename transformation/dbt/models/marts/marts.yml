@@ -1,0 +1,64 @@
+version: 2
+
+models:
+  - name: fct_coin_market_hourly
+    description: "Grain: one row per coin per hourly run (top-N coins by market cap)."
+    columns:
+      - name: coin_run_key
+        data_tests: [unique, not_null]
+      - name: run_id
+        data_tests: [not_null]
+      - name: coin_id
+        data_tests:
+          - not_null
+          - relationships:
+              to: ref('dim_coin')
+              field: coin_id
+      - name: category_id
+        data_tests:
+          - not_null
+          - relationships:
+              to: ref('dim_category')
+              field: category_id
+      - name: date_key
+        data_tests:
+          - not_null
+          - relationships:
+              to: ref('dim_date')
+              field: date_key
+      - name: hour_key
+        data_tests:
+          - not_null
+          - relationships:
+              to: ref('dim_time')
+              field: hour_key
+
+  - name: dim_coin
+    columns:
+      - name: coin_id
+        data_tests: [unique, not_null]
+      - name: primary_category_id
+        data_tests:
+          - not_null
+          - relationships:
+              to: ref('dim_category')
+              field: category_id
+
+  - name: dim_category
+    columns:
+      - name: category_id
+        data_tests: [unique, not_null]
+
+  - name: dim_date
+    columns:
+      - name: date_key
+        data_tests: [unique, not_null]
+
+  - name: dim_time
+    columns:
+      - name: hour_key
+        data_tests: [unique, not_null]
+      - name: part_of_day
+        data_tests:
+          - accepted_values:
+              values: ['night', 'morning', 'afternoon', 'evening']

@@ -1,0 +1,30 @@
+# Secrets & local config
+.env
+*.env
+!.env.example
+
+# Terraform
+*.tfstate
+*.tfstate.*
+*.tfvars
+!terraform.tfvars.example
+.terraform/
+crash.log
+terraform/.build/
+
+# dbt
+transformation/dbt/target/
+transformation/dbt/logs/
+transformation/dbt/dbt_packages/
+transformation/dbt/.user.yml
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# OS / editors
+.DS_Store
+.idea/
+.vscode/

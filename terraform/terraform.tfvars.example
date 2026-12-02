@@ -1,0 +1,6 @@
+# Copy to terraform.tfvars (git-ignored) and fill in.
+project_id       = "your-gcp-project-id"
+region           = "europe-west1"
+bq_location      = "EU"
+enable_scheduler = true
+enable_composer  = false   # set to true for the demo, then terraform destroy

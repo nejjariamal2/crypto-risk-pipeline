@@ -1,0 +1,8 @@
+[
+  {"name": "run_id", "type": "TIMESTAMP", "mode": "REQUIRED", "description": "Hour-truncated UTC timestamp of the run (hourly partition key)"},
+  {"name": "ingested_at", "type": "TIMESTAMP", "mode": "REQUIRED", "description": "Exact UTC time the record was collected"},
+  {"name": "entity", "type": "STRING", "mode": "REQUIRED", "description": "markets | categories | category_members"},
+  {"name": "category_id", "type": "STRING", "mode": "NULLABLE", "description": "Tracked category (category_members rows only)"},
+  {"name": "category_priority", "type": "INT64", "mode": "NULLABLE", "description": "Priority of the tracked category, 1 = highest"},
+  {"name": "payload", "type": "STRING", "mode": "REQUIRED", "description": "Raw API object, as JSON text"}
+]

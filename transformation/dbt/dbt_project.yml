@@ -1,0 +1,32 @@
+name: crypto_risk
+version: "1.0.0"
+config-version: 2
+profile: crypto_risk
+
+model-paths: ["models"]
+snapshot-paths: ["snapshots"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+clean-targets: ["target", "dbt_packages", "logs"]
+
+# Business thresholds live here, not in the SQL.
+vars:
+  usd_stablecoin_ids: ["tether", "usd-coin", "dai", "ethena-usde", "usds", "first-digital-usd", "paypal-usd"]
+  depeg_threshold: 0.005        # 0.5 % away from $1 -> alert; 4x that -> critical
+  volatility_window_hours: 72
+  min_observations: 6
+  top_rank_threshold: 50
+  liquidity_low: 0.02           # volume_24h / market_cap below 2 % -> low liquidity
+  liquidity_high: 0.10
+
+models:
+  crypto_risk:
+    curated:
+      +schema: "{{ env_var('DBT_CURATED_DATASET') }}"
+      +materialized: table
+    marts:
+      +schema: "{{ env_var('DBT_MARTS_DATASET') }}"
+      +materialized: table
+    analyses:
+      +schema: "{{ env_var('DBT_MARTS_DATASET') }}"
+      +materialized: view

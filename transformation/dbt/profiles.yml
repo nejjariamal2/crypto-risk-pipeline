@@ -1,0 +1,14 @@
+# No secret here: auth is OAuth / Application Default Credentials
+# (your gcloud login locally, the Composer service account in Airflow).
+crypto_risk:
+  target: prod
+  outputs:
+    prod:
+      type: bigquery
+      method: oauth
+      project: "{{ env_var('PIPELINE_PROJECT') }}"
+      dataset: "{{ env_var('DBT_CURATED_DATASET') }}"
+      location: "{{ env_var('BQ_LOCATION', 'EU') }}"
+      threads: 4
+      job_execution_timeout_seconds: 300
+      job_retries: 1

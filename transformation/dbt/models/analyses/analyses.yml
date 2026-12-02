@@ -1,0 +1,44 @@
+version: 2
+
+models:
+  - name: bq1_stablecoin_depeg_alerts
+    description: "Q1: Is any USD stablecoin drifting from its $1 peg, and how far has each drifted at worst?"
+    columns:
+      - name: coin_id
+        data_tests: [unique, not_null]
+      - name: depeg_status
+        data_tests:
+          - accepted_values:
+              values: ['ok', 'alert', 'critical']
+
+  - name: bq2_coin_volatility
+    description: "Q2: Which coins were the most volatile over the last N hours?"
+    columns:
+      - name: coin_id
+        data_tests: [unique, not_null]
+
+  - name: bq3_sector_rotation
+    description: "Q3: Which sectors gain or lose market-cap share between the first and latest run?"
+    columns:
+      - name: category_id
+        data_tests: [unique, not_null]
+
+  - name: bq4_liquidity_risk
+    description: "Q4: Which coins are hardest to exit (low volume / market cap) in the latest run?"
+    columns:
+      - name: coin_id
+        data_tests: [unique, not_null]
+      - name: liquidity_tier
+        data_tests:
+          - accepted_values:
+              values: ['low', 'medium', 'high']
+
+  - name: bq5_rank_movers
+    description: "Q5: Which coins moved most in the ranking and entered/left the top K (from SCD2 history)?"
+    columns:
+      - name: coin_id
+        data_tests: [unique, not_null]
+      - name: top_k_movement
+        data_tests:
+          - accepted_values:
+              values: ['entered_top', 'left_top', 'no_change']

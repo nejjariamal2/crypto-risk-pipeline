@@ -1,0 +1,23 @@
+version: 2
+
+sources:
+  - name: coingecko
+    description: Raw CoinGecko API objects landed by the collect function (one hourly partition per run).
+    schema: "{{ env_var('DBT_LANDING_DATASET') }}"
+    loaded_at_field: ingested_at
+    freshness:
+      warn_after: {count: 2, period: hour}
+      error_after: {count: 6, period: hour}
+    tables:
+      - name: landing
+        identifier: "{{ env_var('DBT_LANDING_TABLE') }}"
+        columns:
+          - name: run_id
+            data_tests: [not_null]
+          - name: payload
+            data_tests: [not_null]
+          - name: entity
+            data_tests:
+              - not_null
+              - accepted_values:
+                  values: ['markets', 'categories', 'category_members']
