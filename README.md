@@ -172,26 +172,5 @@ terraform output airflow_uri
 Le DAG `crypto_risk_pipeline` exécute `collect → dbt_source_freshness → dbt_build` toutes les heures
 (à :15). Si `composer_image_version` est refusée, reprendre la valeur utilisée dans le projet du cours.
 
-## 7. Coûts et sécurité
-
-- **Cloud Composer est facturé même à l'arrêt.** Il est désactivé par défaut (`enable_composer = false`),
-  à activer uniquement pour la démo, puis `terraform destroy` une fois la démo faite.
-- Cloud Run function, Cloud Scheduler, Cloud Storage et BigQuery restent dans des volumes minimes.
-- La fonction n'est pas publique : seuls le Scheduler et Composer (via OIDC) peuvent l'appeler.
-- La clé API est uniquement dans Secret Manager. `.env`, `terraform.tfvars` et `*.tfstate` sont dans
-  `.gitignore` et ne sont jamais commités.
-
-## 8. Limites (honnêtes) et évolutions
-
-- **Historique court** : la collecte a démarré quelques jours avant la remise ; volatilité et rotation
-  sectorielle portent sur une fenêtre courte.
-- **Volatilité approchée** : calculée sur des photos horaires, pas sur des données tick par tick.
-- **Rendement entre deux runs** : seuls les runs consécutifs (écart de 1 h) sont utilisés pour la volatilité.
-- **Secteur principal** : un coin appartenant à plusieurs catégories est rattaché à une seule, selon
-  l'ordre de priorité de `pipeline.yaml` ; les coins hors catégories suivies tombent dans `other`.
-- **Liquidité approchée** par le ratio volume 24 h / capitalisation (pas de profondeur de carnet d'ordres).
-- **Top 250 seulement** : un stablecoin hors top 250 n'est pas surveillé.
-- **Licence** : le plan Demo n'est pas destiné à un usage commercial.
-
 Évolutions possibles : alerte de depeg en quasi temps réel (WebSocket + Pub/Sub + Dataflow),
 notification Slack/email quand `depeg_status != 'ok'`, dashboard Looker Studio sur les vues métier.
